@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Portfolio Aquarium</title>
+    <link rel="stylesheet" href="style.css">
+    
+
+<!--From google fonts: Press Start 2P-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Fullscreen Image -->
+ <img src="ocean.png" alt="ocean background" class="fullscreen-bg">
+
+    <style>
+        h1 {
+      font-family: "Press Start 2P", sans-serif;;
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-size: 3.8rem;
+      letter-spacing: 3px;
+      margin-bottom: 40px;
+      font-style: normal;
+      color: rgb(203, 228, 232);
+      
+  }
+
+  main{
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+     align-items: center;
+     text-align: center;
+     color: rgb(187, 221, 227);
+     padding: 20px;
+     }
+
+    /*the button and the hover are reused codes from the comic project, but adjusted to fit into the aqua theme */
+    .begin {
+     display: inline-block;
+    padding: 14px 40px;
+    font-family: "Press Start 2P", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+   letter-spacing: 3px;
+    color: #e0eaef;
+    text-decoration: none;
+     background: rgba(0, 35, 55, 0.5);
+    backdrop-filter: blur(8px);
+     border: 2px solid rgba(187, 221, 227, 0.6);
+     border-radius: 50px;
+    transition: all 0.3s ease;
+    }
+
+    .begin:hover {
+      background: rgba(187, 221, 227, 0.9);
+      color: #002b3d;
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(187, 221, 227, 0.5);
+        }
+
+    .flair {
+  position: fixed;
+  opacity: 0;
+  width: 50px;
+}
+
+
+    </style>
+
+
+
+
+<div class="content">
+  <img class="flair" src="fish2.png" alt="">
+  <img class="flair" src="about.png" alt="">
+  <img class="flair" src="seahorse.png" alt="">
+  <img class="flair" src="octopus.png" alt="">
+  <img class="flair" src="puffer.png" alt="">
+  <img class="flair" src="shark.png" alt="">
+  <img class="flair" src="ray.png alt="">
+  <img class="flair" src="jellyfish.png" alt="">
+  <img class="flair" src="fish2.png" alt="">
+  <img class="flair" src="seahorse.png" alt="">
+  <img class="flair" src="puffer.png" alt="">
+  <img class="flair" src="about.png" alt="">
+  <img class="flair" src="octopus.png" alt="">
+  <img class="flair" src="shark.png" alt="">
+  <img class="flair" src="jellyfish.png" alt="">
+</div>
+    
+<main class="main">
+    <!--makes the word aquarium right underneath-->
+    <h1>The Portfolio<br>Aquarium</h1> 
+    <!--takes user to the next page-->
+    <a href="aquarium.html" class="begin">BEGIN</a>
+</main>
+
+<!--from gsap-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script src="index.js"></script>
+</body>
+</html>
