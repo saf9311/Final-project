@@ -1,3 +1,21 @@
+const beginBtn = document.querySelector(".begin");
+const bubbleSound = document.getElementById("bubbleSound");
+
+if (beginBtn && bubbleSound) {
+    beginBtn.addEventListener("click", (e) => {
+        e.preventDefault(); // prevents page from changing moment button is clicked
+        
+        bubbleSound.currentTime = 0; // makes sure sound plays fron the beginning
+        bubbleSound.play();
+
+        // so that it waits for a bit then changes the page
+        setTimeout(() => {
+            window.location.href = beginBtn.href;
+        }, 600);
+    });
+}
+
+
 // the timeline
 function playAnimation(shape) {
  // the timeline
@@ -93,4 +111,4 @@ function animateImage() {
   index++;
 }
 
-//this is all from gsap, it makes the mouse display different types of sea animals when you move it around the screen. I changed the images to be fish and other sea animals.//
+//all the code for the cursor trailfrom gsap, it makes the mouse display different types of sea animals when you move it around the screen. I changed the images to be fish and other sea animals.//

@@ -74,12 +74,39 @@
   opacity: 0;
   width: 50px;
 }
+audio {
+     display: none;
+   }
+
+@media screen and (max-width: 640px){
+            main{
+              padding: 20px;
+              justify-content: center;
+              align-items: center;
+            }
+
+            h1{
+            font-size: 1.8rem;       /* so it could fit into smaller screens, will test this out on my phone */
+            letter-spacing: 2px;
+            line-height: 1.4;
+            margin-bottom: 30px;
+            }
+            .begin {
+          font-size: 0.9rem;       /* makes button fit for smaller screens */
+          padding: 12px 32px;
+    }
+        }
+
+    
+
+        
 
 
-    </style>
 
+ </style>
 
-
+<!--bubble sound effect for when begin is clicked-->
+<audio id="bubbleSound" src="bubbles.wav" preload="auto"></audio>
 
 <div class="content">
   <img class="flair" src="fish2.png" alt="">
@@ -88,15 +115,15 @@
   <img class="flair" src="octopus.png" alt="">
   <img class="flair" src="puffer.png" alt="">
   <img class="flair" src="shark.png" alt="">
-  <img class="flair" src="ray.png alt="">
+  <img class="flair" src="ray.png" alt="">
   <img class="flair" src="jellyfish.png" alt="">
   <img class="flair" src="fish2.png" alt="">
   <img class="flair" src="seahorse.png" alt="">
   <img class="flair" src="puffer.png" alt="">
-  <img class="flair" src="about.png" alt="">
+  <img class="flair" src="lion.png" alt="">
   <img class="flair" src="octopus.png" alt="">
   <img class="flair" src="shark.png" alt="">
-  <img class="flair" src="jellyfish.png" alt="">
+  <img class="flair" src="narwhal.png" alt="">
 </div>
     
 <main class="main">
