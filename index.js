@@ -111,4 +111,4 @@ function animateImage() {
   index++;
 }
 
-//all the code for the cursor trailfrom gsap, it makes the mouse display different types of sea animals when you move it around the screen. I changed the images to be fish and other sea animals.//
+//all the code for the cursor trail is from gsap, it makes the mouse display different types of sea animals when you move it around the screen. I changed the images to be fish and other sea animals.//

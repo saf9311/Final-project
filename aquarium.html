@@ -4,45 +4,206 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aquarium</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
+    <title>The Aquarium</title>
+    <link rel="stylesheet" href="style.css">
 
-<body>
-
-<main class="aquarium-grid">
-    <!-- the first is the about me page-->
-    <a href="about.html" class="fish-item fish-about" data-fish>
-        <span class="fish-label">About Me</span>
-        <img src="about.png" alt="About Me Fish" class="fish-img">
-    </a>
-
-    <!-- fish 2 is project 1-->
-    <a href="project1.html" class="fish-item fish-p1" data-fish>
-        <span class="fish-label">Project 1</span>
-        <img src="seahorse.png" alt="Project 1 Fish" class="fish-img">
-    </a>
-
-    <!-- fish 3 is project 2 -->
-    <a href="project2.html" class="fish-item fish-p2" data-fish>
-        <span class="fish-label">Project 2</span>
-        <img src="fish2.png" alt="Project 2 Fish" class="fish-img">
-    </a>
-
-    <!-- fish 4 is project 3 -->
-    <a href="project3.html" class="fish-item fish-p3" data-fish>
-        <span class="fish-label">Project 3</span>
-        <img src="octopus.png.png" alt="Project 3 Fish" class="fish-img">
-    </a>
-
-    <!-- fish 5 is project 4 -->
-    <a href="project4.html" class="fish-item fish-p4" data-fish>
-        <span class="fish-label">Project 4</span>
-        <img src="jellyfish.png" alt="Project 4 Fish" class="fish-img">
-    </a>
-</main>
-
-    <!-- Fullscreen Image -->
- <img src="ocean.png" alt="ocean background" class="fullscreen-bg">
+    <!-- From Google Fonts: Press Start 2P -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
     <style>
+        /* makes the cursor fish food */
+        body, a {
+            cursor: url('cursor.png') 16 16, auto;
+        }
+
+        /*the title that tells user to select a fish*/
+        .aquatitle {
+            position: absolute;
+            top: 30px;
+            width: 100%;
+            font-family: "Press Start 2P", sans-serif;
+            font-size: 1.4rem;
+            color: rgb(203, 228, 232);
+            text-align: center;
+            letter-spacing: 2px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* gsap proximity scale */
+        .sea {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .grid {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* for fish links to be postitoned */
+        .fishy {
+            position: absolute;
+            left: var(--x);
+            top: var(--y);
+            transform: rotate(var(--r));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            padding: 10px;
+        }
+   /*figured out how to make fish images show label when hovered over and glow from: https://www.youtube.com/watch?v=hr4JiDr7Aec*/
+        .fishy img {
+            width: 95px;
+            height: auto;
+            filter: drop-shadow(0 0 10px rgba(187, 221, 227, 0.4));
+            transition: filter 0.3s ease;
+        }
+
+        .fishy:hover .fishy img {
+            filter: drop-shadow(0 0 18px rgba(187, 221, 227, 0.9));
+        }
+
+        /* label that tells user what fish they are hovering over */
+        .fishytitle {
+            margin-top: 12px;
+            font-family: "Press Start 2P", sans-serif;
+            font-size: 0.75rem;
+            color: rgb(203, 228, 232);
+            background: rgba(0, 35, 55, 0.8);
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(187, 221, 227, 0.5);
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            pointer-events: none;
+        }
+
+        .fishy:hover .fishytitle {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stack Vertically on Small Screens */
+        @media screen and (max-width: 768px) {
+            body {
+                overflow-y: auto;
+            }
+            .aquatitle {
+                position: relative;
+                top: 0;
+                margin: 30px 0 20px;
+                font-size: 1rem;
+                padding: 0 15px;
+            }
+            .sea {
+                height: auto;
+                min-height: 100vh;
+                padding-bottom: 50px;
+            }
+            .grid {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            .fishy {
+                position: relative;
+                left: auto;
+                top: auto;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<!-- this is from gsap promimity scale, which makes fish look bigger when cursor is hovering over it -->
+<body>
+
+    <h2 class="aquatitle">SELECT A FISH TO EXPLORE</h2>
+
+    <div class="sea" id="sea">
+        <div class="grid">
+
+            <a href="about.html" class="fishy" style="--x:12%; --y:25%; --r:-3deg">
+                <div class="fishy"><img src="about.png" alt="About Me"></div>
+                <span class="fishytitle">About Me</span>
+            </a>
+
+            <a href="project1.html" class="fishy" style="--x:33%; --y:55%; --r:2deg">
+                <div class="fishy"><img src="seahorse.png" alt="Project 1"></div>
+                <span class="fishytitle">Project 1</span>
+            </a>
+
+            <a href="project2.html" class="fishy" style="--x:50%; --y:22%; --r:-1deg">
+                <div class="fishy"><img src="fish2.png" alt="Project 2"></div>
+                <span class="fishytitle">Project 2</span>
+            </a>
+
+            <a href="project3.html" class="fishy" style="--x:68%; --y:58%; --r:4deg">
+                <div class="fishy"><img src="octopus.png" alt="Project 3"></div>
+                <span class="fishytitle">Project 3</span>
+            </a>
+
+            <a href="project4.html" class="fishy" style="--x:82%; --y:26%; --r:-2deg">
+                <div class="fishy"><img src="jellyfish.png" alt="Project 4"></div>
+                <span class="fishytitle">Project 4</span>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- GSAP Proximity Scale Logic -->
+    <script>
+        const sea = document.querySelector(".sea");
+        const fishy = gsap.utils.toArray(".fishy");
+        const radius = 220;    // Proximity distance in pixels
+        const maxScale = 1.6;  // to be super big when cursor is on fish
+        const dur = 0.35;      // Smoothness duration
+
+        sea.addEventListener("mousemove", (e) => {
+            // Only run proximity scaling on desktop screens
+            if (window.innerWidth <= 768) return;
+
+            fishy.forEach((fishy) => {
+                const r = fishy.getBoundingClientRect();
+                const d = Math.hypot(
+                    e.clientX - (r.left + r.width / 2),
+                    e.clientY - (r.top + r.height / 2)
+                );
+                const p = gsap.utils.clamp(0, 1,
+                    gsap.utils.mapRange(0, radius, 1, 0, d)
+                );
+                gsap.to(fishy, {
+                    scale: 1 + (maxScale - 1) * p,
+                    duration: dur,
+                    overwrite: true,
+                    ease: "power2.out"
+                });
+            });
+        });
+
+        // Reset scale when mouse leaves 
+        sea.addEventListener("mouseleave", () => {
+            gsap.to(fishy, {
+                scale: 1,
+                duration: 0.5,
+                ease: "power2.out"
+            });
+        });
+    </script>
+
+</body>
+</html>
