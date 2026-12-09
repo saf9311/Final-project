@@ -76,6 +76,24 @@ audio {
      display: none;
    }
 
+   .story {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 720px;
+    margin: 0;
+    text-align: center;
+    font-family: "Press Start 2P", sans-serif;
+    font-size: 0.7rem;
+    line-height: 1.6;
+    color: rgba(213, 249, 255, 0.85);
+    text-shadow: 0 2px 6px rgba(0, 15, 30, 0.9);
+    z-index: 10;
+    pointer-events: none; /* tells it that this takes it to nowhere so it doesn't block anything interactive*/
+}
+
 @media screen and (max-width: 640px){
             main{
               padding: 20px;
@@ -93,6 +111,12 @@ audio {
           font-size: 0.9rem;       /* makes button fit for smaller screens */
           padding: 12px 32px;
     }
+      @media screen and (max-width: 768px) {
+      .story {
+        font-size: 0.55rem;
+        bottom: 16px;
+    }
+}
 }
 
   </style>
@@ -125,6 +149,10 @@ audio {
     <!--takes user to the next page-->
     <a href="aquarium.html" class="begin">BEGIN</a>
 </main>
+
+<p class="story">
+    Inspired by the pet fish I grew up with, calm aquarium visits, and retro games.
+</p>
 
 <!--from gsap-->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>

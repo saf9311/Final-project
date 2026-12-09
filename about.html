@@ -5,14 +5,131 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Me</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- From Google Fonts: Press Start 2P -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    
 </head>
 
 <body>
  
 <h2>I'm Sarah!</h2>
 
-    <!-- Fullscreen Image -->
- <img src="ocean.png" alt="ocean background" class="fullscreen-bg">
+<div class="blue">
+    <p> Currently, I am a freshman at New York University Abu Dhabi, and would like to major in interactive media, minor in design, and minor in environmental studies. </p>
+      
+
+     <p>I like to connect any work I do with the environment, immersing users in a world that reflects their surroundings. I am also interested in the intersection of art and technology, and how they can be used to create meaningful experiences for users.
+      The portfolio aquarium is built on reflecting my interests which are calm aquarium visits, 
+     </p>
+
+
+
+
+    
+</div>
+    <img src="images/sarah.jpeg" alt="Sarah" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
 
     <style>
+      body{
+            background-image: url('blue.png');
+            background-size: cover;    /* added this darker background so words are more visible */
+            background-position: center;
+            background-attachment: fixed; /* makes the background image stay in place when scrolling */
+            background-repeat: no-repeat; 
+            margin: 0;
+            padding: 40px 20px 100px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+          h2 {
+        font-family: "Press Start 2P", sans-serif;;
+        text-align: center;
+        font-size: 90px;
+        margin:10 0px 40px 0px;
+        color: rgb(194, 238, 244);
+          }
+
+          .blue {
+        font-family: "Press Start 2P", sans-serif;;
+       text-align: center;
+       font-size: 22px;
+       max-width: 650px;
+       line-height: 1.7;
+       margin: 30px auto;
+       color: rgb(194, 238, 244);
+       margin-bottom: 28px;
+          }
+
+       .navigation{
+            color: rgb(241, 241, 247);
+            font-family: "Press Start 2P", sans-serif;
+            display:flex;
+            justify-content:space-between;
+            bottom: 30px;
+            left: 32px;
+            right: 32px;
+            position: fixed;
+            z-index: 20;
+            font-size: 1.2rem;
+            }
+          
+          .navigation a {
+          color: rgb(241, 241, 247);   /*adds color to the back button*/
+          text-decoration: none;
+         }
+         .navigation a:hover {
+          color: rgb(187, 221, 227);   /*adds hover effect to the back button*/
+         }
+
+         blue p {
+            margin: 0 0 28px 0;
+        }
+         .flair {
+      position: fixed;
+      opacity: 0;
+      width: 50px;
+      }
+
+         </style>
+
+         <!--sends user back to title page-->
+    <div class="navigation">
+       <a href="aquarium.html">BACK TO AQUARIUM</a>
+    </div>
+
+   
+
+
+<!--sea animal images for cursor trail-->
+<div class="content">
+  <img class="flair" src="fish2.png" alt="">
+  <img class="flair" src="about.png" alt="">
+  <img class="flair" src="seahorse.png" alt="">
+  <img class="flair" src="octopus.png" alt="">
+  <img class="flair" src="puffer.png" alt="">
+  <img class="flair" src="shark.png" alt="">
+  <img class="flair" src="ray.png" alt="">
+  <img class="flair" src="jellyfish.png" alt="">
+  <img class="flair" src="fish2.png" alt="">
+  <img class="flair" src="seahorse.png" alt="">
+  <img class="flair" src="puffer.png" alt="">
+  <img class="flair" src="lion.png" alt="">
+  <img class="flair" src="octopus.png" alt="">
+  <img class="flair" src="shark.png" alt="">
+  <img class="flair" src="narwhal.png" alt="">
+</div>
+    
+
+
+<!--from gsap-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script src="index.js"></script>
+</body>
+</html>

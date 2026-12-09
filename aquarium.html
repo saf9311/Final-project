@@ -14,7 +14,7 @@
 
     <style>
         /* makes the cursor fish food */
-        body, a {
+        *{
             cursor: url('cursor.png') 16 16, auto;
         }
 
@@ -24,8 +24,8 @@
             top: 30px;
             width: 100%;
             font-family: "Press Start 2P", sans-serif;
-            font-size: 1.4rem;
-            color: rgb(203, 228, 232);
+            font-size: 1.9rem;
+            color: rgb(213, 249, 255);
             text-align: center;
             letter-spacing: 2px;
             z-index: 10;
@@ -61,7 +61,7 @@
         }
    /*figured out how to make fish images show label when hovered over and glow from: https://www.youtube.com/watch?v=hr4JiDr7Aec*/
         .fishy img {
-            width: 95px;
+            width: 150px;
             height: auto;
             filter: drop-shadow(0 0 10px rgba(187, 221, 227, 0.4));
             transition: filter 0.3s ease;
@@ -76,7 +76,7 @@
             margin-top: 12px;
             font-family: "Press Start 2P", sans-serif;
             font-size: 0.75rem;
-            color: rgb(203, 228, 232);
+            color: rgb(195, 247, 255);
             background: rgba(0, 35, 55, 0.8);
             padding: 8px 12px;
             border-radius: 12px;
@@ -92,8 +92,30 @@
             opacity: 1;
             transform: translateY(0);
         }
+        /*this is from the first project*/
+            .navigation{
+            color: rgb(241, 241, 247);
+            font-family: "Press Start 2P", sans-serif;
+            display:flex;
+            justify-content:space-between;
+            bottom: 30px;
+            left: 32px;
+            right: 32px;
+            position: fixed;
+            z-index: 20;
+            font-size: 1.2rem;
+            }
+           
+           .navigation a {
+          color: rgb(241, 241, 247);   /*adds color to the back button*/
+          text-decoration: none;
+         }
+         .navigation a:hover {
+          color: rgb(187, 221, 227);   /*adds hover effect to the back button*/
+         }
+           
 
-        /* Stack Vertically on Small Screens */
+        /* fish line vertically on small screens */
         @media screen and (max-width: 768px) {
             body {
                 overflow-y: auto;
@@ -122,6 +144,12 @@
                 top: auto;
                 transform: none;
             }
+            .fishytitle {
+                opacity: 1;
+                transform: translateY(0);
+
+            }
+
         }
     </style>
 </head>
@@ -129,7 +157,7 @@
 <!-- this is from gsap promimity scale, which makes fish look bigger when cursor is hovering over it -->
 <body>
 
-    <h2 class="aquatitle">SELECT A FISH TO EXPLORE</h2>
+    <h2 class="aquatitle">SELECT A CREATURE TO EXPLORE</h2>
 
     <div class="sea" id="sea">
         <div class="grid">
@@ -139,27 +167,36 @@
                 <span class="fishytitle">About Me</span>
             </a>
 
-            <a href="project1.html" class="fishy" style="--x:33%; --y:55%; --r:2deg">
-                <div class="fishy"><img src="seahorse.png" alt="Project 1"></div>
-                <span class="fishytitle">Project 1</span>
+            <a href="https://saf9311.github.io/com_lab_project_one/" class="fishy" style="--x:20%; --y:55%; --r:2deg">
+                <div class="fishy"><img src="seahorse.png" alt="Lucid Dreaming (Project 1)"></div>
+                <span class="fishytitle">Lucid Dreaming (Project 1)</span>
             </a>
 
-            <a href="project2.html" class="fishy" style="--x:50%; --y:22%; --r:-1deg">
-                <div class="fishy"><img src="fish2.png" alt="Project 2"></div>
-                <span class="fishytitle">Project 2</span>
+            <a href="https://xm2494.github.io/Project-2/" class="fishy" style="--x:36%; --y:26%; --r:-1deg">
+                <div class="fishy"><img src="fish2.png" alt="Out of Bounds (Project 2)"></div>
+                <span class="fishytitle">Out of Bounds (Project 2)</span>
             </a>
 
-            <a href="project3.html" class="fishy" style="--x:68%; --y:58%; --r:4deg">
-                <div class="fishy"><img src="octopus.png" alt="Project 3"></div>
-                <span class="fishytitle">Project 3</span>
+            <a href="https://saf9311.github.io/Project-3/" class="fishy" style="--x:40%; --y:58%; --r:4deg">
+                <div class="fishy"><img src="octopus.png" alt="The Noise of Freedom (Project 3)"></div>
+                <span class="fishytitle">The Noise of Freedom (Project 3)</span>
             </a>
 
-            <a href="project4.html" class="fishy" style="--x:82%; --y:26%; --r:-2deg">
-                <div class="fishy"><img src="jellyfish.png" alt="Project 4"></div>
-                <span class="fishytitle">Project 4</span>
+            <a href="https://irmafirma.github.io/Project4_Video_CommsLab/" class="fishy" style="--x:56%; --y:26%; --r:-2deg">
+                <div class="fishy"><img src="jellyfish.png" alt="Same Day, Two Screens (Project 4)"></div>
+                <span class="fishytitle">Same Day, Two Screens (Project 4)</span>
+            </a>
+            <a href="contacts.html" class="fishy" style="--x:73%; --y:59%; --r:-4deg">
+                <div class="fishy"><img src="puffer.png" alt="Contacts"></div>
+                <span class="fishytitle">Contact Me</span>
             </a>
 
         </div>
+    </div>
+
+    <!--sends user back to title page-->
+    <div class="navigation">
+       <a href="index.html">BACK</a>
     </div>
 
     <!-- GSAP Library -->
@@ -204,6 +241,7 @@
             });
         });
     </script>
+
 
 </body>
 </html>
